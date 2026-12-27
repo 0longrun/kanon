@@ -1,0 +1,39 @@
+# Külön feltöltő az egedi.art/katalogus oldalhoz.
+# Ugyanazt a deployert futtatja (0longrun/egedi-ci), csak a katalogus.conf beállításaival.
+name: deploy katalogus
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'katalogus/**'
+      - 'katalogus.conf'
+      - '.github/workflows/deploy-katalogus.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Csak próba (ne írjon a szerverre)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: egedi-deploy-katalogus
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: A projekt fájljai
+        uses: actions/checkout@v4
+      - name: A deployer
+        uses: actions/checkout@v4
+        with:
+          repository: 0longrun/egedi-ci
+          ref: main
+          path: .egedi-ci
+      - name: Feltöltés
+        env:
+          EGEDI_DEPLOY_BUNDLE: ${{ secrets.EGEDI_DEPLOY_BUNDLE }}
+          EGEDI_PROJECT_CONF: ./katalogus.conf
+        run: bash .egedi-ci/deploy.sh ${{ inputs.dry_run && ' ' || '--go' }}

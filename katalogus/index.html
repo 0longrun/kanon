@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>EGEDI mintakatalógus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EGEDI kalligráfiái fekete-fehérben: vászonra, fémre, nádra, szaténra, üvegre és fűre festett minták.">
+<meta property="og:title" content="EGEDI mintakatalógus">
+<meta property="og:image" content="https://egedi.art/katalogus/kepek/egedi-klauzal-kerites-ff.jpg">
+<link rel="icon" href="ikon.png">
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(betuk/poppins-400.woff) format("woff")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(betuk/poppins-700.woff) format("woff")}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font:400 16px/1.5 Poppins,"Segoe UI",Helvetica,sans-serif;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+h1,h2,p{margin:0}
+.fej{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;padding:clamp(28px,4vw,56px) max(16px,4vw) clamp(24px,3vw,40px)}
+.fej h1{font-weight:700;font-size:clamp(36px,6vw,72px);line-height:1.05;letter-spacing:-.02em}
+.fej p{margin-top:12px;max-width:44ch;color:#d0d0d0}
+.fej>a{flex:none;width:clamp(120px,14vw,190px);margin-bottom:6px}
+.fal{display:grid;grid-template-columns:repeat(6,1fr);background:#000}
+.fal a{position:relative;display:block;aspect-ratio:1;overflow:hidden}
+.fal img{height:100%;object-fit:cover}
+.fal b{position:absolute;left:0;bottom:0;min-width:28px;padding:7px 8px;background:#fff;color:#000;font-weight:700;font-size:14px;line-height:1;text-align:center}
+.fal a:focus-visible{outline:4px solid #fff;outline-offset:-4px;box-shadow:inset 0 0 0 8px #000;z-index:1}
+@media(hover:hover){.fal a:hover img{filter:invert(1)}.fal a:hover b{background:#000;color:#fff}}
+main{max-width:1320px;margin:auto;padding:clamp(40px,6vw,88px) max(16px,4vw)}
+section{scroll-margin-top:24px}
+h2{font-weight:700;font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.01em;display:flex;gap:.5em;align-items:baseline}
+h2 b{font-weight:700;color:#767676}
+section p{margin-top:12px;color:#444}
+section p span{display:block}
+.tobb{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:16px 40px;padding-bottom:clamp(48px,7vw,104px)}
+.cim{position:sticky;top:24px;align-self:start}
+.kepek{display:grid;gap:8px}
+.sor{display:flex;gap:8px}
+.sor a{flex:var(--r) 1 0;display:block}
+.sor img{height:100%;object-fit:cover}
+.egyek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 16px}
+.egyek a{display:block;aspect-ratio:1;overflow:hidden}
+.egyek img{height:100%;object-fit:cover}
+.egyek h2{font-size:18px;margin-top:14px}
+.egyek p{margin-top:6px;font-size:15px}
+footer{background:#000;color:#fff;display:flex;flex-wrap:wrap;gap:8px 40px;padding:32px max(16px,4vw) 40px}
+footer a{padding:10px 0;text-underline-offset:4px}
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#000;color:#fff;overflow:hidden}
+.csik{display:flex;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.csik::-webkit-scrollbar{display:none}
+.csik figure{flex:0 0 100%;margin:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:64px clamp(0px,6vw,88px) 0}
+.csik img{height:100%;object-fit:contain}
+.csik figcaption{padding:14px 64px calc(20px + env(safe-area-inset-bottom,0px));text-align:center;min-height:62px}
+dialog button{position:absolute;min-width:48px;height:48px;border:0;background:#000;color:#fff;font:400 16px/1 Poppins,sans-serif;cursor:pointer}
+dialog button:focus-visible{outline:2px solid #fff;outline-offset:-2px;box-shadow:none}
+.bezar{top:8px;right:8px;padding:0 14px}
+.elozo,.kov{bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:34px}
+.elozo{left:8px}.kov{right:8px}
+@media(max-width:1000px){.egyek{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.cim{position:static}.tobb{grid-template-columns:minmax(0,1fr)}.tobb p span{display:inline}.tobb p span+span::before{content:" · "}}
+@media(max-width:640px){.fej{flex-direction:column-reverse;align-items:flex-start}.fal{grid-template-columns:repeat(3,1fr)}.egyek{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}.egyek h2{font-size:16px}.egyek p{font-size:14px}.torik{flex-direction:column}.torik a{flex:none}.torik img{height:auto;max-height:420px;object-position:50% 25%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="fej">
+<div><h1>Mintakatalógus</h1><p>Vászonra, fémre, nádra, szaténra, üvegre és fűre festett jelek, fekete-fehérben.</p></div>
+<a href="https://egedi.art/"><img src="logo.png" width="346" height="85" alt="EGEDI, vissza a főoldalra"></a>
+</header>
+<nav class="fal" aria-label="Minták szerint"><a href="#m3" aria-label="3. Protective Portal, Taboos of Death"><img src="mintak/kerites.jpg" width="480" height="480" alt=""><b>3</b></a><a href="#m8" aria-label="8. Origin of Words"><img src="mintak/origin.jpg" width="480" height="480" alt=""><b>8</b></a><a href="#m3" aria-label="3. Protective Portal, Taboos of Death"><img src="mintak/taboos.jpg" width="480" height="480" alt=""><b>3</b></a><a href="#m5" aria-label="5. Ozora, Pumpui Stage"><img src="mintak/vajra.jpg" width="480" height="480" alt=""><b>5</b></a><a href="#m6" aria-label="6. Rebirth of the Ancients (The Tomb)"><img src="mintak/tomb.jpg" width="480" height="480" alt=""><b>6</b></a><a href="#m1" aria-label="1. Glory of Shining Darkness"><img src="mintak/glory.jpg" width="480" height="480" alt=""><b>1</b></a><a href="#m11" aria-label="11. Point of Creation"><img src="mintak/spiral.jpg" width="480" height="480" alt=""><b>11</b></a><a href="#m2" aria-label="2. Trans Metal"><img src="mintak/metal.jpg" width="480" height="480" alt=""><b>2</b></a><a href="#m17" aria-label="17. Chakana-fraktálok"><img src="mintak/chakana.jpg" width="480" height="480" alt=""><b>17</b></a><a href="#m7" aria-label="7. Invisible Presence"><img src="mintak/tukor.jpg" width="480" height="480" alt=""><b>7</b></a><a href="#m15" aria-label="15. Triptichon"><img src="mintak/triptichon.jpg" width="480" height="480" alt=""><b>15</b></a><a href="#m10" aria-label="10. Green Dragon"><img src="mintak/sarkany.jpg" width="480" height="480" alt=""><b>10</b></a><a href="#m5" aria-label="5. Ozora, Pumpui Stage"><img src="mintak/pult.jpg" width="480" height="480" alt=""><b>5</b></a><a href="#m12" aria-label="12. Sunset Gaze"><img src="mintak/uveg.jpg" width="480" height="480" alt=""><b>12</b></a><a href="#m9" aria-label="9. Mycelium Collab"><img src="mintak/mycelium.jpg" width="480" height="480" alt=""><b>9</b></a><a href="#m4" aria-label="4. Garden of Rebirth"><img src="mintak/nad.jpg" width="480" height="480" alt=""><b>4</b></a><a href="#m1" aria-label="1. Glory of Shining Darkness"><img src="mintak/fire.jpg" width="480" height="480" alt=""><b>1</b></a><a href="#m13" aria-label="13. Reflection of Grief"><img src="mintak/tisza.jpg" width="480" height="480" alt=""><b>13</b></a></nav>
+<main>
+<section id="m1" class="tobb"><div class="cim"><h2><b>1</b><span>Glory of Shining Darkness</span></h2><p><span>kalligráfia vásznon</span><span>70 × 100 cm</span><span>2023</span></p></div><div class="kepek"><div class="sor"><a href="kepek/egedi-trasilvania-glory-04-ff.jpg" style="--r:1.000"><img src="kepek/egedi-trasilvania-glory-04-ff.jpg" width="600" height="600" alt="Íves jelsorok, a kép szélén sötét korong" loading="lazy"></a><a href="kepek/egedi-trasilvania-glory-01-ff.jpg" style="--r:1.000"><img src="kepek/egedi-trasilvania-glory-01-ff.jpg" width="600" height="600" alt="A vászon ferdén nézve, sugárban futó ecsetvonásokkal" loading="lazy"></a></div>
+<div class="sor"><a href="kepek/egedi-trasilvania-glory-02-ff.jpg" style="--r:1.000"><img src="kepek/egedi-trasilvania-glory-02-ff.jpg" width="600" height="600" alt="Közeli részlet: széles ívek és apró rombuszok" loading="lazy"></a><a href="kepek/egedi-trasilvania-glory-03-ff.jpg" style="--r:1.000"><img src="kepek/egedi-trasilvania-glory-03-ff.jpg" width="600" height="600" alt="Közeli részlet: vékony ív a sötét felületen" loading="lazy"></a></div></div></section>
+<section id="m2" class="tobb"><div class="cim"><h2><b>2</b><span>Trans Metal</span></h2><p><span>olajfesték oxidált fémtetőn</span><span>1500 m²</span><span>Erdély</span></p></div><div class="kepek"><div class="sor"><a href="kepek/egedi-trasilvania-drone-hi-ff.jpg" style="--r:2.643"><img src="kepek/egedi-trasilvania-drone-hi-ff.jpg" width="1641" height="621" alt="Drónfelvétel a fűben fekvő fémtetőről, a festő munka közben" loading="lazy"></a></div>
+<div class="sor"><a href="kepek/Egedi-Calligraphy-Erdely-Roof-top-ff.jpg" style="--r:0.612"><img src="kepek/Egedi-Calligraphy-Erdely-Roof-top-ff.jpg" width="367" height="600" alt="EGEDI létrán állva festi a fémtetőt" loading="lazy"></a><a href="kepek/Egedi-Calligraphy-Erdely-Roof-top-hat-400-ff.jpg" style="--r:1.000"><img src="kepek/Egedi-Calligraphy-Erdely-Roof-top-hat-400-ff.jpg" width="400" height="400" alt="EGEDI a festett tetőn ülve" loading="lazy"></a></div></div></section>
+<section id="m3" class="tobb"><div class="cim"><h2><b>3</b><span>Protective Portal, Taboos of Death</span></h2><p><span>akril OSB-táblákon</span><span>600+ m²</span><span>Klauzál tér, Budapest</span></p></div><div class="kepek"><div class="sor"><a href="kepek/egedi-klauzal-kerites-ff.jpg" style="--r:2.000"><img src="kepek/egedi-klauzal-kerites-ff.jpg" width="1139" height="1161" alt="Világos jelek a sötét kerítéselemen, drótháló mögött" loading="lazy" style="aspect-ratio:2"></a></div>
+<div class="sor"><a href="kepek/Klauzal-02-500-ff.jpg" style="--r:1.333"><img src="kepek/Klauzal-02-500-ff.jpg" width="500" height="375" alt="Festett palánk a tér fái alatt, közepén csillagmotívum" loading="lazy"></a><a href="kepek/taboos-of-death-ff.jpg" style="--r:1.000"><img src="kepek/taboos-of-death-ff.jpg" width="384" height="384" alt="Sűrű fekete jelsorok az OSB-lapon" loading="lazy"></a></div></div></section>
+<section id="m4" class="tobb"><div class="cim"><h2><b>4</b><span>Garden of Rebirth</span></h2><p><span>akril nádon</span><span>60 m²</span><span>Sóstó</span></p></div><div class="kepek"><div class="sor"><a href="kepek/story-egedi-garden-of-rebirth-1-ff.jpg" style="--r:2.230"><img src="kepek/story-egedi-garden-of-rebirth-1-ff.jpg" width="2000" height="897" alt="Festett próbababa a mintás nádkerítés előtt" loading="lazy"></a></div>
+<div class="sor torik"><a href="kepek/spread-the-muse-1-ff.jpg" style="--r:2.217"><img src="kepek/spread-the-muse-1-ff.jpg" width="1000" height="451" alt="Kitárt karú alak háttal, mintás ruhában, a nádkerítés előtt" loading="lazy"></a><a href="kepek/egedi-calligraphy-Balaton-ff.jpg" style="--r:1.911"><img src="kepek/egedi-calligraphy-Balaton-ff.jpg" width="600" height="314" alt="A festett nádkerítés alkonyatkor" loading="lazy"></a></div>
+<div class="sor torik"><a href="kepek/story-egedi-garden-of-rebirth-09-sml-ff.jpg" style="--r:0.531"><img src="kepek/story-egedi-garden-of-rebirth-09-sml-ff.jpg" width="500" height="941" alt="A festett próbababa közelről" loading="lazy"></a><a href="kepek/story-egedi-garden-of-rebirth-00-ff.jpg" style="--r:2.238"><img src="kepek/story-egedi-garden-of-rebirth-00-ff.jpg" width="1119" height="500" alt="A nádkerítés festés előtt" loading="lazy"></a></div>
+<div class="sor torik"><a href="kepek/story-egedi-garden-of-rebirth-08-ff.jpg" style="--r:2.230"><img src="kepek/story-egedi-garden-of-rebirth-08-ff.jpg" width="1115" height="500" alt="Vázlatlap a jelekkel, mellette nád az égbolt előtt" loading="lazy"></a><a href="kepek/story-egedi-garden-of-rebirth-02-ff.jpg" style="--r:2.236"><img src="kepek/story-egedi-garden-of-rebirth-02-ff.jpg" width="1118" height="500" alt="Pihenő a festékes asztalnál" loading="lazy"></a></div></div></section>
+<section id="m5" class="tobb"><div class="cim"><h2><b>5</b><span>Ozora, Pumpui Stage</span></h2><p><span>akril szatén textilen</span><span>kb. 300 m²</span><span>Ozora Fesztivál, 2023</span></p></div><div class="kepek"><div class="sor"><a href="kepek/vajra-indra-guru-ozora-eged-smli-ff.jpg" style="--r:1.000"><img src="kepek/vajra-indra-guru-ozora-eged-smli-ff.jpg" width="1200" height="1200" alt="Vadzsra-ábrázolások és a belőlük született festett textil" loading="lazy"></a><a href="kepek/egedi-ozora-portre-SQ-ff.jpg" style="--r:1.000"><img src="kepek/egedi-ozora-portre-SQ-ff.jpg" width="844" height="844" alt="EGEDI két festett textil között" loading="lazy"></a></div>
+<div class="sor"><a href="kepek/Ozora-Pumpui-egedi-overview-ff.jpg" style="--r:2.222"><img src="kepek/Ozora-Pumpui-egedi-overview-ff.jpg" width="1200" height="540" alt="A színpad festett sátorteteje" loading="lazy"></a></div>
+<div class="sor"><a href="kepek/ozora-DJ-stage-daytime-ff.jpg" style="--r:1.006"><img src="kepek/ozora-DJ-stage-daytime-ff.jpg" width="1200" height="1193" alt="A DJ-pult festett paneljei nappal" loading="lazy"></a><a href="kepek/ozora-pumpui-nightanday-ff.jpg" style="--r:1.000"><img src="kepek/ozora-pumpui-nightanday-ff.jpg" width="1200" height="1200" alt="A mennyezet textiljei éjjel és nappal" loading="lazy"></a></div>
+<div class="sor torik"><a href="kepek/ozora-pumpiu-djpultbol-kifele-ranezeti-ff.jpg" style="--r:1.796"><img src="kepek/ozora-pumpiu-djpultbol-kifele-ranezeti-ff.jpg" width="715" height="398" alt="Kilátás a DJ-pult mögül a közönségre" loading="lazy"></a><a href="kepek/ozora-symbols-tattoos-ff.jpg" style="--r:1.000"><img src="kepek/ozora-symbols-tattoos-ff.jpg" width="1200" height="1200" alt="Bőrre festett jelek, montázs" loading="lazy"></a></div></div></section>
+<div class="egyek">
+<section id="m6"><a href="kepek/bathroom-51-ff.jpg" style="--r:1.000"><img src="kepek/bathroom-51-ff.jpg" width="500" height="500" alt="Kalligráfiával borított falak, mennyezet és mosdó" loading="lazy"></a><h2><b>6</b><span>Rebirth of the Ancients (The Tomb)</span></h2><p><span>akril falon, mennyezeten, PVC-n és kerámián</span><span>30 m²</span><span>Szentendre, 2022</span></p></section>
+<section id="m7"><a href="kepek/EGEDI-CALLIGRAPHY-THE-ANCENTS-42-ff.jpg" style="--r:1.000"><img src="kepek/EGEDI-CALLIGRAPHY-THE-ANCENTS-42-ff.jpg" width="500" height="500" alt="Fehér írás keretezett tükrön" loading="lazy"></a><h2><b>7</b><span>Invisible Presence</span></h2><p><span>festék tükrön, antik aranykeretben</span><span>40 × 80 cm</span><span>2022</span></p></section>
+<section id="m8"><a href="kepek/originality-of-words-58k-ff.jpg" style="--r:1.001"><img src="kepek/originality-of-words-58k-ff.jpg" width="735" height="734" alt="Nagy ív választja ketté a mezőt, mellette jelcsoportok" loading="lazy"></a><h2><b>8</b><span>Origin of Words</span></h2><p><span>akril és aranypigment nyers lenvásznon</span><span>100 × 100 × 4 cm</span><span>2022</span></p></section>
+<section id="m9"><a href="kepek/mycelium-cover-ff.jpg" style="--r:1.818"><img src="kepek/mycelium-cover-ff.jpg" width="600" height="330" alt="EGEDI festés közben, balra arckép, jobbra jelek" loading="lazy"></a><h2><b>9</b><span>Mycelium Collab</span></h2><p><span>akril vásznon</span><span>10 m²</span><span>Ozora, Ambyss</span></p></section>
+<section id="m10"><a href="kepek/Egedi-calligraphy-Balaton-Dragon-ff.jpg" style="--r:1.000"><img src="kepek/Egedi-calligraphy-Balaton-Dragon-ff.jpg" width="600" height="600" alt="A festett fasárkány, előtte három látogató" loading="lazy"></a><h2><b>10</b><span>Green Dragon</span></h2><p><span>akril, csillám és arany fán</span><span>16 m², 4,5 m magas</span><span>Mindszentkálla</span></p></section>
+<section id="m11"><a href="kepek/point-of-creation-ff.jpg" style="--r:1.000"><img src="kepek/point-of-creation-ff.jpg" width="600" height="600" alt="Középpontból kiinduló karok a füvön" loading="lazy"></a><h2><b>11</b><span>Point of Creation</span></h2><p><span>krétaspray füvön</span><span>1 m²</span><span>Mindszentkálla</span></p></section>
+<section id="m12"><a href="kepek/Egedi-Karpati-Magdus-450x450-1-ff.jpg" style="--r:1.000"><img src="kepek/Egedi-Karpati-Magdus-450x450-1-ff.jpg" width="450" height="450" alt="Világos jelek nagy üvegfelületen, mögötte fák" loading="lazy"></a><h2><b>12</b><span>Sunset Gaze</span></h2><p><span>nem tartós tinta üvegen</span><span>8+ m²</span><span>Adyliget</span></p></section>
+<section id="m13"><a href="kepek/egedi-tisza-ff.jpg" style="--r:1.000"><img src="kepek/egedi-tisza-ff.jpg" width="550" height="550" alt="Halvány jelek a tükröződő üvegen" loading="lazy"></a><h2><b>13</b><span>Reflection of Grief</span></h2><p><span>nem tartós fehér festék üvegen</span><span>4 m²</span><span>Tisza</span></p></section>
+<section id="m14"><a href="kepek/egedi-calligraphy-Balaton-Demons-ff.jpg" style="--r:1.000"><img src="kepek/egedi-calligraphy-Balaton-Demons-ff.jpg" width="300" height="300" alt="Arcot formázó, mintás táblák a fűben, I AM felirattal" loading="lazy"></a><h2><b>14</b><span>Balaton Demons</span></h2></section>
+<section id="m15"><a href="kepek/egedi-calligraphy-triptichon-351-ff.jpg" style="--r:0.629"><img src="kepek/egedi-calligraphy-triptichon-351-ff.jpg" width="351" height="558" alt="EGEDI a táblák előtt, felül napkorong" loading="lazy"></a><h2><b>15</b><span>Triptichon</span></h2></section>
+<section id="m16"><a href="kepek/egedi-codex-corner-ff.jpg" style="--r:1.000"><img src="kepek/egedi-codex-corner-ff.jpg" width="550" height="550" alt="A bőrkönyv sarka és szíja" loading="lazy"></a><h2><b>16</b><span>First Codex</span></h2><p><span>kézzel kötött bőrkönyv, 100 lap</span><span>45 × 30 × 7 cm</span></p></section>
+<section id="m17"><a href="kepek/eeegedi-ff.jpg" style="--r:0.548"><img src="kepek/eeegedi-ff.jpg" width="950" height="1734" alt="EGEDI munka közben, önmagát ismétlő képen" loading="lazy"></a><h2><b>17</b><span>Chakana-fraktálok</span></h2><p><span>vázlat a műteremben</span></p></section>
+</div>
+</main>
+<footer><a href="https://egedi.art/shop/">Eredeti művek: egedi.art/shop</a><a href="https://egedi.art/stories/">Történetek: egedi.art/stories</a></footer>
+<dialog id="nagy" aria-label="Kép nagyban"><div class="csik"></div><button type="button" class="elozo" aria-label="Előző kép">‹</button><button type="button" class="kov" aria-label="Következő kép">›</button><button type="button" class="bezar">Bezárás</button></dialog>
+<script>
+{
+const kepek=[...document.querySelectorAll('main a')],nagy=document.getElementById('nagy'),csik=nagy.querySelector('.csik');
+let most=0;
+for(const a of kepek){
+  const f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');
+  i.loading='lazy';i.src=a.href;i.alt=a.querySelector('img').alt;
+  c.textContent=a.closest('section').querySelector('h2 span').textContent;
+  f.append(i,c);csik.append(f);
+}
+const ide=n=>{most=Math.max(0,Math.min(kepek.length-1,n));csik.scrollTo({left:most*csik.clientWidth,behavior:'instant'})};
+kepek.forEach((a,n)=>a.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();nagy.showModal();ide(n);
+}));
+csik.addEventListener('scroll',()=>{if(nagy.open&&csik.clientWidth)most=Math.round(csik.scrollLeft/csik.clientWidth)},{passive:true});
+nagy.querySelector('.elozo').addEventListener('click',()=>ide(most-1));
+nagy.querySelector('.kov').addEventListener('click',()=>ide(most+1));
+nagy.querySelector('.bezar').addEventListener('click',()=>nagy.close());
+nagy.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();ide(most-1)}if(e.key==='ArrowRight'){e.preventDefault();ide(most+1)}});
+nagy.addEventListener('close',()=>kepek[most].focus({preventScroll:false}));
+addEventListener('resize',()=>{if(nagy.open)ide(most)});
+}
+</script>
+</body>
+</html>

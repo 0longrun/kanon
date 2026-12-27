@@ -1,0 +1,33 @@
+# Egyszeri segédfolyamat: a megosztott Box-mappa képeiből fekete-fehér webes változat készül egy külön ágra.
+name: papír képek
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: 'Box megosztási link'
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  kepek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: A link elrejtése a naplóból
+        run: |
+          L=$(jq -r '.inputs.link' "$GITHUB_EVENT_PATH")
+          echo "::add-mask::$L"
+          echo "::add-mask::${L##*/}"
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow numpy requests imageio-ffmpeg
+      - run: python3 .github/scripts/papir_kepek.py
+      - name: Eredmény külön ágra
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q --orphan katalogus-kepek
+          git rm -rqf --cached .
+          git add -f ki
+          git commit -qm 'Fekete-fehér képek a papír alkönyvtárhoz'
+          git push -qf origin katalogus-kepek
